@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>测试水平居中再向右偏移</title>
+    <style>
+      .parent {
+        width: 500px;
+        height: 200px;
+        background: #f0f0f0;
+        /* 1. 父元素开启Flex布局，子元素默认水平居中 */
+        display: flex;
+        justify-content: space-between; /* 水平居中核心属性 */
+        align-items: center; /* 可选：同时让子元素垂直居中 */
+      }
+      .child {
+        width: 100px;
+        height: 100px;
+        background: #34a853;
+
+        /* 2. 向右偏移100px（margin-left正值：值越大，右移越多） */
+        margin-left: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="parent">
+      <div class="child">子元素</div>
+    </div>
+  </body>
+</html>

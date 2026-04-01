@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="theme-light">
+  <head>
+    <meta charset="UTF-8" />
+    <title>主题切换 Demo</title>
+    <style>
+      /* 1. 基础样式与 CSS 变量定义 */
+      :root {
+        /* 浅色主题默认变量 */
+        --primary-color: #409eff; /* 主色调 */
+        --bg-color: #ffffff; /* 背景色 */
+        --text-color: #333333; /* 文本色 */
+        --card-bg: #f5f7fa; /* 卡片背景 */
+      }
+
+      /* 深色主题变量重写 */
+      .theme-dark {
+        --primary-color: #69b1ff;
+        --bg-color: #1e1e2e;
+        --text-color: #e5e5e5;
+        --card-bg: #2d2d42;
+      }
+
+      /* 2. 页面样式（使用 CSS 变量） */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        transition: background-color 0.3s, color 0.3s; /* 平滑过渡 */
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        min-height: 100vh;
+        padding: 2rem;
+        font-family: Arial, sans-serif;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .theme-btn {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .card {
+        background-color: var(--card-bg);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- 主题切换按钮 -->
+      <button class="theme-btn" id="themeToggle">切换到深色主题</button>
+
+      <!-- 主题效果展示卡片 -->
+      <div class="card">
+        <h2>主题切换示例</h2>
+        <p>当前主题：<span id="themeText">浅色主题</span></p>
+        <p style="margin-top: 1rem">这是一段测试文本，颜色会随主题变化。</p>
+      </div>
+    </div>
+
+    <script>
+      // 3. 主题切换逻辑 + 本地存储
+      const themeToggle = document.getElementById("themeToggle");
+      const themeText = document.getElementById("themeText");
+      const htmlRoot = document.documentElement;
+      const STORAGE_KEY = "user-preferred-theme";
+
+      // 初始化：从本地存储读取主题（优先用户之前的选择）
+      function initTheme() {
+        const savedTheme = localStorage.getItem(STORAGE_KEY);
+        if (savedTheme === "dark") {
+          switchToDark();
+        } else {
+          switchToLight();
+        }
+      }
+
+      // 切换到浅色主题
+      function switchToLight() {
+        htmlRoot.classList.remove("theme-dark");
+        htmlRoot.classList.add("theme-light");
+        themeToggle.textContent = "切换到深色主题";
+        themeText.textContent = "浅色主题";
+        localStorage.setItem(STORAGE_KEY, "light"); // 保存到本地存储
+      }
+
+      // 切换到深色主题
+      function switchToDark() {
+        htmlRoot.classList.remove("theme-light");
+        htmlRoot.classList.add("theme-dark");
+        themeToggle.textContent = "切换到浅色主题";
+        themeText.textContent = "深色主题";
+        localStorage.setItem(STORAGE_KEY, "dark"); // 保存到本地存储
+      }
+
+      // 绑定按钮点击事件
+      themeToggle.addEventListener("click", () => {
+        const isDark = htmlRoot.classList.contains("theme-dark");
+        isDark ? switchToLight() : switchToDark();
+      });
+
+      // 页面加载时初始化主题
+      window.addEventListener("load", initTheme);
+    </script>
+  </body>
+</html>
