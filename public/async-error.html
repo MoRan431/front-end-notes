@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>定时器与异常边界</title>
+  <h1>定时器与异常边界</h1>
+  <p>打开控制台，点击按钮。定时器回调开始时，注册定时器的 try 块已经执行完毕。</p>
+  <button id="run">在定时器回调中抛错</button>
+  <script>
+    document.getElementById("run").onclick = () => {
+      try {
+        setTimeout(() => { throw new Error("来自定时器回调"); }, 0);
+      } catch (error) {
+        console.log("注册阶段的异常", error);
+      }
+    };
+  </script>
+</html>

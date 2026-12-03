@@ -1,5 +1,5 @@
 {
-  "name": "package.json",
+  "name": "front-end-notes",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,10 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test"
   },
   "dependencies": {
-    "loadsh": "^0.0.4",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "reconnecting-websocket": "^4.4.0"

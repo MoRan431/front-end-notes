@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
@@ -10,9 +10,9 @@
         width: 500px;
         height: 200px;
         background: #f0f0f0;
-        /* 1. 父元素开启Flex布局，子元素默认水平居中 */
+        /* 1. 水平主轴由 justify-content 对齐 */
         display: flex;
-        justify-content: space-between; /* 水平居中核心属性 */
+        justify-content: center; /* 水平居中核心属性 */
         align-items: center; /* 可选：同时让子元素垂直居中 */
       }
       .child {
@@ -20,8 +20,8 @@
         height: 100px;
         background: #34a853;
 
-        /* 2. 向右偏移100px（margin-left正值：值越大，右移越多） */
-        margin-left: 100px;
+        /* 2. 向右偏移100px（相对居中后的绘制位置） */
+        transform: translateX(100px);
       }
     </style>
   </head>

@@ -3,11 +3,11 @@ import Child from "./Child";
 
 function Father() {
   useEffect(() => {
-    console.log("Father useEFfect1");
+    console.log("Father useEffect1");
   }, []);
 
   useEffect(() => {
-    console.log("Father useEFfect2");
+    console.log("Father useEffect2");
   }, []);
 
   useLayoutEffect(() => {
@@ -20,7 +20,7 @@ function Father() {
 
   return (
     <div>
-      <div>Father改变</div>
+      <div>Father</div>
       <Child />
     </div>
   );
